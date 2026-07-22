@@ -1,0 +1,122 @@
+{
+  "$schema": "./city-data.schema.json",
+  "_comment": "THE CITY DATA FILE — single source of truth per edition. Every other system (website unlock config, print layout, clue emails) reads from this. To launch a new city: copy this file, change the values, done. NEVER put the finale answer word anywhere the website can read it — see finale.digitalReveal below.",
+
+  "edition": {
+    "id": "tairawhiti-no01",
+    "cityName": "Tairāwhiti",
+    "editionNumber": "No.01",
+    "location": "Gisborne, NZ",
+    "postmarkRingText": "TAIRĀWHITI · No.01",
+    "stickerColourway": "Sunrise Gold (First Edition)"
+  },
+
+  "mechanic": {
+    "unitType": "explorer",
+    "_comment_unitType": "Solo-first. One person per Explorer Code. Bring whoever, but signup is individual.",
+    "weeks": 5,
+    "movementGate": true,
+    "_comment_movementGate": "Explorer must ALSO log their individual weekly movement target to unlock each clue. Same per-person conversion the ActivityTypes table already does, no longer pooled.",
+    "explorerCodePrefix": "GIS",
+    "_comment_explorerCode": "Auto-generated at signup e.g. GIS042. Shown on confirmation screen + every clue email footer. No manual assignment."
+  },
+
+  "stops": [
+    {
+      "week": 1,
+      "order": 1,
+      "name": "Sponge Bay",
+      "punchShape": "wave",
+      "iconSubject": "wave",
+      "hiddenLetter": "O",
+      "mapPieceId": "piece-1",
+      "clue": "Round the point past the wharf, where the town noise fades and the cliffs take over. Quiet, a bit hard to find — exactly the way the locals like it. Your first stamp is hiding wherever the rocks meet the sand.",
+      "coordinates": { "lat": null, "lng": null, "_note": "GROUND-TRUTH ON FOOT before launch" }
+    },
+    {
+      "week": 2,
+      "order": 2,
+      "name": "Kaiti Hill Lookout",
+      "punchShape": "sun",
+      "iconSubject": "sun",
+      "hiddenLetter": "C",
+      "mapPieceId": "piece-2",
+      "clue": "Climb up where the whole town fits into one view, and the harbour looks like a toy below you. Early risers already know this is the best seat for a sunrise. Find your stamp where the lookout meets the rail.",
+      "coordinates": { "lat": null, "lng": null, "_note": "GROUND-TRUTH ON FOOT. Avoid the Cook monument per history rule." }
+    },
+    {
+      "week": 3,
+      "order": 3,
+      "name": "Inner Harbour / Town Wharf",
+      "punchShape": "anchor",
+      "iconSubject": "anchor",
+      "hiddenLetter": "E",
+      "mapPieceId": "piece-3",
+      "clue": "Head back down to where three rivers give up and the sea takes over. Boats tied up, gulls doing all the talking. Your stamp is waiting somewhere near the ropes.",
+      "coordinates": { "lat": null, "lng": null, "_note": "GROUND-TRUTH ON FOOT before launch" }
+    },
+    {
+      "week": 4,
+      "order": 4,
+      "name": "Gisborne Botanic Gardens",
+      "punchShape": "leaf",
+      "iconSubject": "leaf",
+      "hiddenLetter": "A",
+      "mapPieceId": "piece-4",
+      "clue": "Somewhere in the middle of town, the footpaths disappear and the trees take over completely. Follow the biggest leaves you can find — your stamp is close to the oldest tree in the gardens.",
+      "coordinates": { "lat": null, "lng": null, "_note": "GROUND-TRUTH ON FOOT before launch" }
+    },
+    {
+      "week": 5,
+      "order": 5,
+      "name": "Waikanae Beach",
+      "punchShape": "star",
+      "iconSubject": "star",
+      "hiddenLetter": "N",
+      "mapPieceId": "piece-5",
+      "clue": "Last stop on this leg: where the whole town goes to cool off, and the sand never quite leaves your shoes. Look for where the surf club watches the waves. Your stamp is closer to the water than you'd think.",
+      "coordinates": { "lat": null, "lng": null, "_note": "GROUND-TRUTH ON FOOT before launch" }
+    }
+  ],
+
+  "finale": {
+    "decoyWord": "OCEAN",
+    "_comment_decoyWord": "What the letters spell as collected in week order O-C-E-A-N. This is SAFE to reference in copy/site — it's the misdirection, not the answer.",
+
+    "answerWord": "__PHYSICAL_ONLY__",
+    "_comment_answerWord": "The real answer is CANOE. It is DELIBERATELY NOT stored here as plaintext the site can read. The website must NEVER compute or display the anagram solution. The answer reaches the Explorer only via the physical finale clue card. If you need it in a system, it lives ONLY in the host's private finale-clue print file, never in website config or any client-readable data.",
+
+    "digitalReveal": false,
+    "_comment_digitalReveal": "HARD RULE. Website reveals map pieces, progress, and the DECOY tension ('looks like OCEAN...'), but NEVER the finale location or the rearranged answer. The finale solve stays physical and in-person. This protects the entire 'out there is better' premise.",
+
+    "location": { "name": "__PLACEHOLDER__", "_note": "Real finale spot still TBD. Must be decided before Week 5. Not needed to launch signup." },
+    "physicalFinaleClueCard": "Five letters. Looks like OCEAN, doesn't it? It's not. Lay out your map, get yourself there, and rearrange them — you're looking for the CANOE.",
+    "_comment_clueCard": "This text lives on the MAILED finale card only. Not in website config."
+  },
+
+  "map": {
+    "masterAsset": "adventchurtairawhitimapfull",
+    "pieces": [
+      { "id": "piece-1", "week": 1, "region": "Harbour wedge", "revealImage": "/map/piece-1.png" },
+      { "id": "piece-2", "week": 2, "region": "Waikanae / bottom-left", "revealImage": "/map/piece-2.png" },
+      { "id": "piece-3", "week": 3, "region": "Taruheru–Museum / top-left", "revealImage": "/map/piece-3.png" },
+      { "id": "piece-4", "week": 4, "region": "Kaiti / right", "revealImage": "/map/piece-4.png" },
+      { "id": "piece-5", "week": 5, "region": "Town centre column", "revealImage": "/map/piece-5.png" }
+    ],
+    "_comment": "Finale ring sits on the 1·4·5 three-way join — invisible until assembled. The site shows pieces assembling but the assembled image must NOT contain a finale marker/label (matches paper spec: map shows WHERE only via the physical sentence fragments, never a star)."
+  },
+
+  "brand": {
+    "palette": { "trailGreen": "#0F6E56", "sunriseGold": "#D9A52B", "deepNavy": "#0B1A33", "parchmentCream": "#FBF1D8", "ink": "#1A1A1A" },
+    "fonts": { "display": "Fraunces", "body": "Work Sans" },
+    "tagline": "Out there is better."
+  },
+
+  "host": {
+    "weeklyGoLive": {
+      "model": "mixed",
+      "_comment": "Host flips each week 'live' (or sets a date). Once live, Explorers self-enter their own code. Host does NOT approve each person individually."
+    },
+    "revealFeed": { "enabled": true, "public": true, "optIn": true, "moderated": false, "_comment": "Unmoderated/live for the personal-network pilot. Revisit if it opens up." }
+  }
+}
